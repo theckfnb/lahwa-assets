@@ -104,11 +104,11 @@ gsap.to(__P('.sprog'),{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scr
 /* 첫 화면 */
 var h1c=splitChars(__q('.hero-l h1'));
 var ht=gsap.timeline({delay:INTRO});
-setTimeout(function(){if(ht.progress()<1)ht.progress(1);},2200); /* 12/07: 2.2초 뒤 제목·버튼 무조건 다 보이게 */
+setTimeout(function(){try{if(ht.progress()<1)ht.progress(1);}catch(e){} [].slice.call(document.querySelectorAll('.hero-l .tag,.hero-l h1 .ch,.hero-l p,.hero-l .btn,.hero-r .dish')).forEach(function(e){if(+getComputedStyle(e).opacity<1){gsap.killTweensOf(e);gsap.set(e,{clearProps:'opacity,transform,translate,rotate,scale'});}});},2200); /* 12/07: 2.2초 뒤 제목·버튼 무조건 다 보이게 */
 ht.from('.hero-l .tag',{y:-24,opacity:0,duration:.5,ease:'power2.out'})
   .from(h1c,{yPercent:120,rotation:12,opacity:0,duration:.5,stagger:{amount:.5},ease:'back.out(1.8)'},'-=.2')
   .from('.hero-l p',{y:30,opacity:0,duration:.5},'-=.3')
-  .from('.hero-l .btn',{y:30,opacity:0,stagger:.1,duration:.45,ease:'back.out(2)'},'-=.25')
+  .fromTo('.hero-l .btn',{y:30,opacity:0},{y:0,opacity:1,stagger:.1,duration:.45,ease:'back.out(2)'},'-=.25')
   .from('.hero-r .big',{xPercent:40,opacity:0,duration:1,ease:'power3.out'},INTRO*0+0.1)
   .from('.hero-r .dish',{scale:.5,rotation:-120,opacity:0,duration:1.2,ease:'elastic.out(1,.6)'},0.2)
   .from('.hero-r .sticker',{scale:2.6,rotation:40,opacity:0,duration:.5,ease:'back.out(3)'},0.95)
